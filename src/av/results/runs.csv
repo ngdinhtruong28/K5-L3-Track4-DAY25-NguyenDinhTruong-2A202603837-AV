@@ -15,3 +15,6 @@ time,command,commit,solution_sha,outcome
 2026-12-11T13:38:52+07:00,eval --safety,01fc80d,754ea6615e3c,"trễ 0: 4/4, lần 3, 24 s"
 2026-12-11T14:05:53+07:00,sweep-delay --mpc,01fc80d,754ea6615e3c,"31/45 hoàn thành, lần 4, 85 s"
 2026-12-11T14:06:20+07:00,eval --safety,01fc80d,754ea6615e3c,"trễ 0: 4/4, lần 4, 26 s"
+2026-12-11T15:02:50+07:00,park,6746d7b,754ea6615e3c,"3/3 đỗ được, lần 4"
+2026-12-11T15:04:23+07:00,tune,6746d7b,754ea6615e3c,"best {'k_lat': 2.5, 'k_soft': 1.0}, lần 3, 28 s"
+2026-12-11T15:10:33+07:00,eval,6746d7b,754ea6615e3c,"trễ 0: 4/4, lần 5, 9 s"

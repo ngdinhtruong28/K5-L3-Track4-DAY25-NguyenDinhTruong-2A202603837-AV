@@ -2,7 +2,7 @@
 
 - Họ tên: Nguyễn Đình Trường
 - MSSV: 2A202603837
-- Repo: `<điền URL fork GitHub Public>`
+- Repo: `https://github.com/ngdinhtruong28/K5-L3-Track4-DAY25-NguyenDinhTruong-2A202603837-AV.git`
 
 ## 0. Dự đoán và kết quả
 
@@ -54,8 +54,8 @@ Kết quả nổi bật từ `delay_sweep.csv`:
 Tuning được thực hiện trên seed tuning ở trễ `0,1 s`, không dùng seed eval để chọn tham số. Tham số được chọn là:
 
 ```text
-k_lat = 0,8
-k_soft = 4,0
+k_lat = 2,5
+k_soft = 1,0
 ```
 
 Ở trễ 0, seed eval:
@@ -63,10 +63,12 @@ k_soft = 4,0
 | Metric | Kết quả trung vị | Ngưỡng | Đạt |
 |---|---:|---:|---|
 | Hoàn thành | 4/4 | 4/4 | Có |
-| CTE rms (m) | 0,2555 | ≤ 0,30 | Có |
-| `jerk_max_settled` (m/s³) | 6,0951 | ≤ 8 | Có |
+| CTE rms (m) | 0,2477 | ≤ 0,30 | Có |
+| `jerk_max_settled` (m/s³) | 6,0946 | ≤ 8 | Có |
 | Gia tốc ngang lớn nhất (m/s²) | 1,0136 | ≤ 3,0 | Có |
-| Thời gian hoàn thành (s) | 51,65 | — | — |
+| Thời gian hoàn thành (s) | 51,75 | — | — |
+
+Giá trị gốc tại trễ 0: `cte_rms = 0.2477 m` (làm tròn `0.248 m`), `jerk_max_settled = 6.0946 m/s^3` (làm tròn `6.095 m/s^3`), `lat_acc_max = 1.0136 m/s^2` (làm tròn `1.014 m/s^2`); cả ba đều đạt ngưỡng.
 
 Ở trễ 0,1 và 0,2 s, controller vẫn hoàn thành cả 4/4 seed và các metric còn trong vùng ổn định. Ở trễ 0,3 s, các lượt eval không hoàn thành và bị `off_road`. Cơ chế là xe tiếp tục di chuyển trong khoảng `vτ` trước khi góc lái mới có hiệu lực; khi sai số ngang đã lớn, lệnh hiệu chỉnh bị áp dụng muộn, làm tăng mạnh jerk và gia tốc ngang.
 
